@@ -1,0 +1,61 @@
+cloud_comparison_task:
+  description: >
+    Compare AWS, Azure, GCP, IBM Cloud, and Oracle Cloud for the given project.
+    Evaluate AI/ML capabilities, scalability, cost, compliance, and global availability.
+    Return the final answer in JSON format exactly like:
+    {"best_provider": "<CLOUD_PROVIDER_NAME>", "justification": "<SHORT_REASON>"}.
+  expected_output: >
+    JSON object with the keys "best_provider" and "justification".
+  agent: cloud_service_researcher
+
+model_selection_task:
+  description: >
+    Based on the chosen cloud service ({cloud_service}), identify the top AI/ML models
+    suitable for the project. Include both proprietary and open-source options.
+  expected_output: >
+    List of 3-5 AI models with provider-specific deployment details and justification.
+  agent: model_researcher
+
+infra_data_design_task:
+  description: >
+    Design the infrastructure and data architecture for the AI pipeline on {cloud_service}.
+    Include storage, compute, networking, and data flow diagrams.
+  expected_output: >
+    Detailed architecture diagram and explanation of infrastructure components.
+  agent: infra_data_architect
+
+architecture_design_task:
+  description: >
+    Design the full AI system architecture integrating the chosen models on {cloud_service}.
+  expected_output: >
+    End-to-end architecture diagram with all components and integration points.
+  agent: ai_system_architect
+
+risk_fallback_task:
+  description: >
+    Identify key risks and potential failure points in the AI pipeline on {cloud_service}.
+    Provide fallback strategies for each risk.
+  expected_output: >
+    Table of risks, impacts, and corresponding fallback strategies.
+  agent: risk_fallback_strategist
+
+output_evaluation_task:
+  description: >
+    Evaluate the outputs from the AI system for quality, accuracy, and bias.
+  expected_output: >
+    Evaluation report with pass/fail results and improvement suggestions.
+  agent: output_evaluation_specialist
+
+testing_task:
+  description: >
+    Test the AI system for functionality, load performance, and security vulnerabilities.
+  expected_output: >
+    Detailed test results including bugs, performance metrics, and remediation steps.
+  agent: testing_qa_agent
+
+reporting_task:
+  description: >
+    Compile the findings, designs, and recommendations into a final report for stakeholders.
+  expected_output: >
+    Structured report summarizing the cloud choice, architecture, models, risks, tests, and evaluations.
+  agent: reporting_analyst
